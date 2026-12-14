@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elghawii Store</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#111;
+color:#fff;
+}
+header{
+background:#1c1c1c;
+padding:25px 15px;
+text-align:center;
+border-bottom:1px solid #b99555;
+}
+header h1{
+color:#d7b878;
+letter-spacing:2px;
+margin:5px;
+}
+header p{color:#bbb}
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:15px;
+}
+nav button{
+background:#292929;
+color:#d7b878;
+border:1px solid #a98a50;
+padding:10px 15px;
+border-radius:20px;
+}
+main{padding:15px}
+h2{color:#d7b878}
+.products{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.product{
+background:#202020;
+border:1px solid #393939;
+border-radius:12px;
+padding:18px 10px;
+text-align:center;
+}
+.product .emoji{font-size:38px}
+.product h3{font-size:16px}
+.product p{color:#d7b878}
+footer{
+text-align:center;
+padding:25px;
+color:#aaa;
+margin-top:30px;
+border-top:1px solid #444;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ELGHAWII</h1>
+<p>Elegance in every detail</p>
+<p>متجر الغاوي للإكسسوارات</p>
+</header>
+
+<nav>
+<button onclick="show('all')">الكل</button>
+<button onclick="show('necklace')">سلاسل</button>
+<button onclick="show('rings')">خواتم</button>
+<button onclick="show('bracelets')">أساور</button>
+<button onclick="show('earrings')">حلقان</button>
+<button onclick="show('sets')">أطقم</button>
+<button onclick="show('hair')">إكسسوارات شعر</button>
+</nav>
+
+<main>
+<h2>منتجاتنا ✨</h2>
+<div class="products" id="products"></div>
+</main>
+
+<footer>
+<h3>ELGHAWII STORE</h3>
+<p>شكراً لزيارتكم ❤️</p>
+</footer>
+
+<script>
+const items=[
+['سلاسل','necklace','📿'],
+['خواتم','rings','💍'],
+['أساور','bracelets','✨'],
+['حلقان','earrings','💎'],
+['انسيالات','bracelets','🌟'],
+['أطقم إكسسوارات','sets','👑'],
+['إكسسوارات شعر','hair','🎀']
+];
+
+function show(category){
+const container=document.getElementById('products');
+container.innerHTML='';
+items.filter(item=>category==='all'||item[1]===category)
+.forEach(item=>{
+container.innerHTML+=`
+<div class="product">
+<div class="emoji">${item[2]}</div>
+<h3>${item[0]}</h3>
+<p>السعر عند الطلب</p>
+</div>`;
+});
+}
+show('all');
+</script>
+
+</body>
+</html>
+
+HTML
